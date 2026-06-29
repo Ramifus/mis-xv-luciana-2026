@@ -1,0 +1,136 @@
+---
+// SugerenciaRegalos.astro
+---
+
+<section class="py-10 px-4 relative overflow-hidden">
+  <div class="max-w-md mx-auto relative z-10">
+
+    <!-- CARD -->
+    <div
+      class="relative bg-white/90 backdrop-blur-sm rounded-3xl border-2 border-[#D4AF37]/50 shadow-xl p-8 text-center"
+      id="card-regalos"
+    >
+      <!-- ESQUINAS DECORATIVAS -->
+      <div class="absolute top-2 left-2 w-10 h-10 border-t-2 border-l-2 border-[#D4AF37]/50 rounded-tl-xl"></div>
+      <div class="absolute top-2 right-2 w-10 h-10 border-t-2 border-r-2 border-[#D4AF37]/50 rounded-tr-xl"></div>
+      <div class="absolute bottom-2 left-2 w-10 h-10 border-b-2 border-l-2 border-[#D4AF37]/50 rounded-bl-xl"></div>
+      <div class="absolute bottom-2 right-2 w-10 h-10 border-b-2 border-r-2 border-[#D4AF37]/50 rounded-br-xl"></div>
+
+      <!-- ICONO REGALO -->
+      <div class="flex justify-center mb-4" id="icono-regalo">
+        <img
+          src="/imagenes/regalo.png"
+          alt="Sugerencia de regalos"
+          class="w-20 h-20 object-contain icono-verde"
+        />
+      </div>
+
+      <!-- TÍTULO -->
+      <h2
+        class="font-charm text-2xl md:text-3xl text-[#D4AF37] font-bold mb-3 tracking-wide"
+        id="titulo-regalos"
+      >
+        Sugerencia de Regalos
+      </h2>
+
+      <!-- LÍNEA DECORATIVA -->
+      <div class="flex items-center justify-center gap-2 mb-4">
+        <div class="h-px bg-gradient-to-r from-transparent to-[#D4AF37] w-16"></div>
+        <div class="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></div>
+        <div class="w-2 h-2 rounded-full bg-[#C2185B]"></div>
+        <div class="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></div>
+        <div class="h-px bg-gradient-to-l from-transparent to-[#D4AF37] w-16"></div>
+      </div>
+
+      <!-- TEXTO -->
+      <p
+        class="font-charm text-base md:text-lg text-[#C2185B] leading-relaxed mb-6"
+        id="texto-regalos"
+      >
+        Tu presencia es lo más importante para mí, pero si desearas tener algún
+        detalle conmigo, puedes hacerlo mediante el siguiente código QR.
+      </p>
+
+      <!-- QR -->
+      <div class="flex flex-col items-center gap-2 mb-5" id="qr-container">
+        <div class="rounded-2xl border-2 border-[#D4AF37]/60 p-3 bg-white shadow-md inline-block">
+          <img
+            src="/imagenes/qr.png"
+            alt="Código QR para regalo"
+            class="w-40 h-40 object-contain"
+          />
+        </div>
+        <p class="font-charm text-sm text-[#C2185B]/70 tracking-wide">
+          ✦ Escanear el código ✦
+        </p>
+      </div>
+
+      <!-- NOMBRE CUENTA -->
+      <div id="nombre-cuenta">
+        <p class="font-charm text-xs text-[#C2185B]/60 uppercase tracking-widest mb-0.5">
+          Nombre de cuenta
+        </p>
+        <p class="font-charm text-xl md:text-2xl text-[#D4AF37] font-bold tracking-wide">
+          Luciana
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (typeof window !== "undefined") {
+    document.addEventListener("DOMContentLoaded", () => {
+      gsap.set("#card-regalos", { opacity: 0, y: 40, scale: 0.95 });
+      gsap.set("#icono-regalo", { opacity: 0, scale: 0.7 });
+      gsap.set("#titulo-regalos", { opacity: 0, y: 20 });
+      gsap.set("#texto-regalos", { opacity: 0, y: 15 });
+      gsap.set("#qr-container", { opacity: 0, scale: 0.9 });
+      gsap.set("#nombre-cuenta", { opacity: 0, y: 10 });
+
+      ScrollTrigger.create({
+        trigger: "#card-regalos",
+        start: "top 85%",
+        onEnter: () => {
+          const tl = gsap.timeline();
+          tl.to("#card-regalos", { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" })
+            .to("#icono-regalo", { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.7)" }, "-=0.4")
+            .to("#titulo-regalos", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, "-=0.3")
+            .to("#texto-regalos", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, "-=0.2")
+            .to("#qr-container", { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, "-=0.2")
+            .to("#nombre-cuenta", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, "-=0.2");
+
+          gsap.to("#icono-regalo", {
+            y: -5,
+            duration: 2.5,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+            delay: 1,
+          });
+        },
+        onLeaveBack: () => {
+          gsap.set("#card-regalos", { opacity: 0, y: 40, scale: 0.95 });
+          gsap.set("#icono-regalo", { opacity: 0, scale: 0.7 });
+          gsap.set("#titulo-regalos", { opacity: 0, y: 20 });
+          gsap.set("#texto-regalos", { opacity: 0, y: 15 });
+          gsap.set("#qr-container", { opacity: 0, scale: 0.9 });
+          gsap.set("#nombre-cuenta", { opacity: 0, y: 10 });
+        },
+      });
+    });
+  }
+</script>
+
+<style>
+  .icono-verde {
+    filter: brightness(0) saturate(100%) invert(20%) sepia(74%) saturate(2200%)
+      hue-rotate(306deg) brightness(95%) contrast(95%);
+  }
+</style>

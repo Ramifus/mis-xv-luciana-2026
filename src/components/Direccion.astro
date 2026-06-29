@@ -1,0 +1,179 @@
+---
+// Direccion.astro
+---
+<section class="pt-4 pb-4 px-4 relative">
+  <div class="max-w-xl mx-auto text-center relative">
+
+    <!-- TÍTULO RECEPCIÓN SOCIAL -->
+    <div class="mb-4" id="titulo-direccion">
+      <h2 class="font-charm text-2xl md:text-3xl text-[#D4AF37] font-bold tracking-wide">
+        RECEPCIÓN SOCIAL
+      </h2>
+    </div>
+
+    <!-- ICONO DIRECCIÓN CON MARIPOSAS -->
+    <div class="flex justify-center items-center gap-4 md:gap-6 mb-4" id="icono-direccion">
+      <div class="mariposa-flotante flex items-center" id="mariposa-dir-izq">
+        <img id="m-dir-izq" src="/imagenes/mariposa.png" alt="Mariposa" class="mariposa-vuelo w-16 h-16 object-contain"/>
+      </div>
+      <img src="/imagenes/discoteca.png" alt="Icono de dirección" class="icono-fucsia w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain"/>
+      <div class="mariposa-flotante flex items-center" id="mariposa-dir-der">
+        <img id="m-dir-der" src="/imagenes/mariposa.png" alt="Mariposa" class="mariposa-vuelo w-16 h-16 object-contain"/>
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN DE UBICACIÓN -->
+    <div class="mb-4" id="info-direccion">
+      <p class="font-charm text-[1.375rem] md:text-[1.375rem] text-[#C2185B] leading-relaxed">
+        <b class="text-[#D4AF37]">Discoteca Nova Lua</b><br />
+        Calle Beni entre Sucre y Cochabamba
+      </p>
+    </div>
+
+    <!-- HORA -->
+    <div class="mb-3" id="hora-direccion">
+      <p class="font-charm text-2xl md:text-3xl text-[#C2185B] font-bold">20:00 hrs</p>
+    </div>
+
+    <!-- BOTÓN VER UBICACIÓN -->
+    <div class="flex justify-center" id="boton-ubicacion">
+      <a
+        href="https://maps.app.goo.gl/yr2Uaeba1HnNpy8n6"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ver ubicación en el mapa"
+        title="Ver ubicación en el mapa"
+        class="inline-flex items-center gap-2 whitespace-nowrap bg-[#C2185B] hover:bg-[#A01548] text-white font-charm text-base md:text-lg font-bold py-1.5 px-6 rounded-full shadow-lg shadow-[#C2185B]/30 cursor-pointer transition-all duration-300 hover:scale-105"
+      >
+        <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+        <span>Ver Ubicación</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (typeof window !== "undefined") {
+    document.addEventListener("DOMContentLoaded", () => {
+      // Estado inicial
+      gsap.set("#icono-direccion", { opacity: 0, scale: 0.8 });
+      gsap.set("#titulo-direccion", { opacity: 0, scale: 0.9 });
+      gsap.set("#info-direccion", { opacity: 0, scale: 0.9 });
+      gsap.set("#hora-direccion", { opacity: 0, scale: 0.9 });
+      gsap.set("#boton-ubicacion", { opacity: 0, scale: 0.9 });
+      gsap.set("#mariposa-dir-izq", { opacity: 0, x: -30 });
+      gsap.set("#mariposa-dir-der", { opacity: 0, x: 30 });
+
+      ScrollTrigger.create({
+        trigger: "#icono-direccion",
+        start: "top 85%",
+        end: "top 20%",
+        onEnter: () => {
+          const tl = gsap.timeline();
+
+          tl.to("#icono-direccion, #mariposa-dir-izq, #mariposa-dir-der, #titulo-direccion, #info-direccion, #hora-direccion, #boton-ubicacion", {
+            opacity: 1, duration: 1, ease: "power2.out",
+          }, "-=0.4")
+          .to("#icono-direccion", { scale: 1, duration: 1, ease: "back.out(1.5)" }, "<")
+          .to("#mariposa-dir-izq", { x: 0, duration: 1, ease: "power2.out" }, "<")
+          .to("#mariposa-dir-der", { x: 0, duration: 1, ease: "power2.out" }, "<")
+          .to("#titulo-direccion, #info-direccion, #hora-direccion, #boton-ubicacion", {
+            scale: 1, duration: 1, ease: "back.out(1.2)",
+          }, "<");
+
+          // 🦋 VUELO + ALETEO DE MARIPOSAS (igual que en FloresNombre)
+          const mariposasDir = [
+            { id: "#m-dir-izq", flip: false, rot: -8, y: -12, dur: 3.0, delay: 0.5, flap: 0.2, sway: 6 },
+            { id: "#m-dir-der", flip: true, rot: 8, y: -12, dur: 3.2, delay: 0.7, flap: 0.22, sway: 6 },
+          ];
+
+          mariposasDir.forEach((m) => {
+            const signo = m.flip ? -1 : 1;
+
+            // Rotación base y volteo
+            gsap.set(m.id, { rotation: m.rot, scaleX: signo });
+
+            // Aleteo de alas (se comprime y se abre rápido)
+            gsap.to(m.id, {
+              scaleX: signo * 0.55,
+              duration: m.flap,
+              ease: "power1.inOut",
+              yoyo: true,
+              repeat: -1,
+              delay: m.delay,
+            });
+
+            // Aleteo vertical (sube y baja)
+            gsap.to(m.id, {
+              y: m.y,
+              duration: m.dur,
+              ease: "sine.inOut",
+              yoyo: true,
+              repeat: -1,
+              delay: m.delay,
+            });
+
+            // Deriva horizontal (vuela de un lado a otro)
+            gsap.to(m.id, {
+              x: m.flip ? -m.sway : m.sway,
+              duration: m.dur * 1.4,
+              ease: "sine.inOut",
+              yoyo: true,
+              repeat: -1,
+              delay: m.delay,
+            });
+
+            // Giro suave como aleteo
+            gsap.to(m.id, {
+              rotation: m.rot + (m.flip ? -8 : 8),
+              duration: m.dur * 0.9,
+              ease: "sine.inOut",
+              yoyo: true,
+              repeat: -1,
+              delay: m.delay,
+            });
+          });
+        },
+        onLeaveBack: () => {
+          const tl = gsap.timeline();
+          tl.to("#icono-direccion, #mariposa-dir-izq, #mariposa-dir-der, #titulo-direccion, #info-direccion, #hora-direccion, #boton-ubicacion", {
+            opacity: 0, duration: 0.5, ease: "power2.in",
+          })
+          .to("#icono-direccion", { scale: 0.8, duration: 0.5, ease: "power2.in" }, "<")
+          .to("#mariposa-dir-izq", { x: -30, duration: 0.5, ease: "power2.in" }, "<")
+          .to("#mariposa-dir-der", { x: 30, duration: 0.5, ease: "power2.in" }, "<")
+          .to("#titulo-direccion, #info-direccion, #hora-direccion, #boton-ubicacion", {
+            scale: 0.9, duration: 0.5, ease: "power2.in",
+          }, "<");
+        },
+      });
+
+      console.log("📍🦋 Sección de Dirección con mariposas inicializada");
+    });
+  }
+</script>
+
+<style>
+  .mariposa-flotante {
+    will-change: transform;
+    transition: all 0.3s ease;
+  }
+
+  .mariposa-flotante:hover {
+    transform: scale(1.1) !important;
+    filter: brightness(1.2);
+  }
+
+  /* Filtro fucsia para el ícono de discoteca */
+  .icono-fucsia {
+    filter: brightness(0) saturate(100%) invert(20%) sepia(74%) saturate(2200%)
+      hue-rotate(306deg) brightness(95%) contrast(95%);
+  }
+</style>
